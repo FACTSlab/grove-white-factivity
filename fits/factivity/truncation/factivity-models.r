@@ -1,6 +1,6 @@
 library(cmdstanr);
 options(mc.cores=parallel::detectCores());
-## cmdstanr::install_cmdstan(overwrite=TRUE); # un-comment this line to update or install cmdstanr (e.g., if you're running a Stan model for the first time).
+cmdstanr::install_cmdstan(overwrite=TRUE); # un-comment this line to update or install cmdstanr (e.g., if you're running a Stan model for the first time).
 
 ## the directory where your output files will be saved:
 output_dir <- "fits/factivity/truncation/results/";
@@ -44,7 +44,8 @@ data <- list(
     sigma_omega=sigma_omega
 );
 
-model_names <- c("discrete-factivity","wholly-gradient","discrete-world","wholly-discrete");
+## model_names <- c("discrete-factivity","wholly-gradient","discrete-world","wholly-discrete");
+model_names <- c("discrete-factivity", "wholly-gradient");
 
 ## fit and save all four models:
 for (n in model_names) {

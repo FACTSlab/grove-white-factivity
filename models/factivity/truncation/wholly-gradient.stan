@@ -12,7 +12,7 @@ functions {
 		       real world,
 		       real sigma
 		       ) {
-    real theta = predicate + (1 - predicate) * world;
+    real theta = world / (1 - predicate + predicate * world);
     
     return truncated_normal_lpdf(y | theta, sigma, 0, 1);   
   }
