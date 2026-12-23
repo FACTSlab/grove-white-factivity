@@ -42,9 +42,10 @@ parameters {
   // 
   
   // predicates:
-  vector[N_predicate] z_nu; // by-predicate z-scores for the log-odds of projection
-  vector<lower=0>[N_predicate] sigma_nu; // by-predicate standard deviations for the log-odds of projection
-
+  // vector[N_predicate] z_nu; // by-predicate z-scores for the log-odds of projection
+  // vector<lower=0>[N_predicate] sigma_nu; // by-predicate standard deviations for the log-odds of projection
+  vector[N_predicate] nu;	// log-odds of projection
+ 
   // contexts:
   vector[N_context] z_omega;   // by-context z-scores for the log-odds certainty
 
@@ -65,7 +66,7 @@ parameters {
 }
 
 transformed parameters {
-  vector[N_predicate] nu;	// log-odds of projection
+  // vector[N_predicate] nu;	// log-odds of projection
   vector[N_participant] epsilon_nu; // by-participant intercepts for the log-odds of projection
   vector<lower=0, upper=1>[N_data] v; // probability of projection
   vector[N_context] omega; // log-odds certainty
@@ -77,9 +78,9 @@ transformed parameters {
   //
   
   // non-centered parameterization of the log-odds of projection:
-  for (i in 1:N_predicate) {
-    nu[i] = sigma_nu[i] * z_nu[i];
-  }
+  // for (i in 1:N_predicate) {
+    // nu[i] = sigma_nu[i] * z_nu[i];
+  // }
 
   // non-centered parameterization of the log-odds certainty:
   for (i in 1:N_context) {
@@ -103,8 +104,9 @@ model {
   // 
   
   // predicates:
-  z_nu ~ std_normal();
-  sigma_nu ~ exponential(1);
+  // z_nu ~ std_normal();
+  // sigma_nu ~ exponential(1)
+  nu ~ std_normal();
 
   // contexts:
   z_omega ~ std_normal();
